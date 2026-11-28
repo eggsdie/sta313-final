@@ -1,0 +1,77 @@
+# mod_map.R: board map (Q1)
+# Shades each board by the % of students meeting the provincial standard.
+# Click a board to select it (click again to clear). Schools of the selected board
+# (or schools brushed on the scatter) show as orange dots.
+
+SYSTEMS <- c("English public"   = "SCHOOL_BOARD_ENGLISH_PUBLIC.shp",
+             "English Catholic" = "SCHOOL_BOARD_ENGLISH_CATHOLIC.shp",
+             "French public"    = "SCHOOL_BOARD_FRENCH_PUBLIC.shp",
+             "French Catholic"  = "SCHOOL_BOARD_FRENCH_CATHOLIC.shp")
+
+mod_map_ui <- function(id) {
+  ns <- shiny::NS(id)
+  bslib::card(
+    bslib::card_header("Board map"),
+    shiny::selectInput(ns("system"), "Board type", choices = names(SYSTEMS), width = "200px"),
+    leaflet::leafletOutput(ns("map"), height = 400),
+    bslib::card_footer(shiny::tags$small("Click a board to select it."))
+  )
+}
+
+mod_map_server <- function(id, state) {
+  shiny::moduleServer(id, function(input, output, session) {
+
+    pal <- leaflet::colorNumeric(seq_blues, domain = c(20, 90), na.color = col_hidden)
+
+    # boards of the chosen type, with this year's average
+    shapes_now <- shiny::reactive({
+      shiny::req(input$system)
+      s <- DATA$shapes[DATA$shapes$source_file == SYSTEMS[[input$system]], ]
+      b <- DATA$boards[DATA$boards$year == state$year & DATA$boards$grade == state$grade &
+                         DATA$boards$subject == state$subject,
+                       c("board_number", "mean_pct_meeting", "n_schools_results")]
+      dplyr::left_join(s, b, by = "board_number")
+    })
+
+    output$map <- leaflet::renderLeaflet({
+      leaflet::leaflet() |>
+        leaflet::addProviderTiles("Esri.WorldGrayCanvas") |>
+        leaflet::setView(lng = -80.5, lat = 45, zoom = 5) |>
+        leaflet::addLegend("bottomright", pal = pal, values = c(20, 90),
+                           title = "% meeting<br>standard", na.label = "No data")
+    })
+
+    # boards: shaded, with the selected one outlined
+    shiny::observe({
+      s <- shapes_now()
+      sel <- nzchar(state$board) & s$board_number == state$board
+      leaflet::leafletProxy("map", session) |>
+        leaflet::clearGroup("boards") |>
+        leaflet::addPolygons(
+          data = s, group = "boards", layerId = ~board_number,
+          fillColor = ~pal(mean_pct_meeting), fillOpacity = 0.85,
+          color = ifelse(sel, col_outline, "white"), weight = ifelse(sel, 3, 1),
+          label = ~ifelse(is.na(mean_pct_meeting), paste0(board_name, ": no data"),
+                          sprintf("%s: %.0f%%", board_name, mean_pct_meeting)))
+    })
+
+    # schools of the selected board / brushed schools only
+    shiny::observe({
+      d <- DATA$schools_wide
+      d <- d[d$year == state$year & !is.na(d$latitude), ]
+      d <- d[(nzchar(state$board) & d$board_number == state$board) |
+               d$school_number %in% state$brushed, ]
+      p <- leaflet::leafletProxy("map", session) |> leaflet::clearGroup("schools")
+      if (nrow(d) == 0) return()          # nothing selected: no dots
+      p |> leaflet::addCircleMarkers(data = d, lng = ~longitude, lat = ~latitude, group = "schools",
+                                     radius = 4, weight = 1, color = col_outline,
+                                     fillColor = col_selected, fillOpacity = 1, label = ~school_name)
+    })
+
+    # click a board to select it; click again to clear
+    shiny::observeEvent(input$map_shape_click, {
+      id <- input$map_shape_click$id
+      state$board <- if (identical(state$board, id)) "" else id
+    })
+  })
+}

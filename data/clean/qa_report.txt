@@ -1,0 +1,8 @@
+demo rows: 39072 | schools: 5106 | years: 2017-2024
+low_income max per year (should all be <= ~75): 2017=72, 2018=71, 2019=70, 2020=70, 2021=70, 2022=45, 2023=50, 2024=45
+NOTE low_income drops from ~19 to ~9 mean in 2022-23, even for the same schools (cause not documented in the file). Compare it within a year (z-scores do), not across the 2021-22 / 2022-23 boundary.
+NOTE EQAO 2019-20 and 2020-21 repeat 2018-19; enrolment 2020-21 repeats 2019-20 (flags: eqao_repeated, repeated_from_prev).
+schools_long rows: 191508 | with a plottable point (achievement and low-income present): 158584
+boards in school file: 85 | with a boundary polygon: 72 | regular boards missing a polygon: James Bay Lowlands SSB; Moose Factory Island DSAB; Moosonee DSAB; Penetanguishene PSSB
+enrolment rows: 14672 | boards: 77 | years: 2011-2024
+enrolment board numbers not found in school file: none

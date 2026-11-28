@@ -1,0 +1,17 @@
+# raw data stays local (large, and re-downloadable from Quercus)
+data/raw/
+
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+rsconnect/
+
+# macOS / editors
+.DS_Store
+
+# local build and drafts (not part of the app)
+build/
+*.zip
