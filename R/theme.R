@@ -1,4 +1,4 @@
-# theme.R: one look for the whole app. Zhiyu owns this file.
+# theme.R: one look for the whole app.
 # Everyone uses these constants so the four views read as one product.
 
 app_theme <- bslib::bs_theme(

@@ -1,10 +1,10 @@
-# mod_profile.R: panel 1d, student profile vs Ontario (Q4). Owner: Ye.
+# mod_profile.R: panel 1d, student profile vs Ontario (Q4).
 #
 # What it does
 #   - one row per measure; x = board share minus the Ontario share (percentage points)
 #   - grey dots = every other board, orange dot = state$board; vertical line = Ontario
 #
-# TODO (Ye): middle-50% band, value labels, tooltips with the raw shares, choose the
+# TODO: middle-50% band, value labels, tooltips with the raw shares, choose the
 # measures with the team (newcomer_non_eng, first_lang_not_eng, special_ed are the English-pair defaults).
 
 PROFILE_MEASURES <- c("Newcomers" = "newcomer_non_eng_diff",

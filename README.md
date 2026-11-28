@@ -7,23 +7,37 @@
 3. Open `app.R` and click **Run App**. The cleaned data is already in `data/clean/`, so you do **not** need the raw files or to run the cleaning scripts.
 
 ## How the app is organised (read this before editing)
-| File | What it is | Owner |
+| File | What it is | Who |
 |---|---|---|
 | `app.R` | page layout, selectors, wires the four views together | Eddie |
 | `R/state.R` | the shared selections (`year`, `grade`, `subject`, `board`, `brushed`) | Eddie |
 | `R/data.R` | loads the clean data once into `DATA` | Eddie |
-| `R/theme.R` | colours and look. **Use these constants, don't invent colours** | Zhiyu |
-| `R/mod_map.R` | 1a board map (Q1). **Start here: it's the pattern to copy** | Yuwei |
-| `R/mod_scatter.R` | 1b standardized scatter (Q2) | Juncheng |
-| `R/mod_enrolment.R` | 1c enrolment heatmap (Q3) | Baichuan |
-| `R/mod_profile.R` | 1d board vs Ontario (Q4) | Ye |
+| `R/theme.R` | colours and look. **Use these constants, don't invent colours** | |
+| `R/mod_map.R` | 1a board map (Q1). **Start here: it's the pattern to copy** | |
+| `R/mod_scatter.R` | 1b standardized scatter (Q2) | |
+| `R/mod_enrolment.R` | 1c enrolment heatmap (Q3) | |
+| `R/mod_profile.R` | 1d board vs Ontario (Q4) | |
 | `scripts/` | cleaning + deploy scripts (not part of the app) | Eddie |
 
 **Rules**
-- Edit only your own file. Each file already runs; each has a `TODO` list at the top.
+- Put your name in the "Who" column above when you take a task (see TODO below), and edit only that file. Each file already runs; each has a `TODO` list at the top.
 - Read the shared selections with `state$board`, `state$year`, ... and change them with `state$board <- "B66010"` inside `observeEvent`. Do not add new global variables.
 - Every view must react to the selectors, use the colours in `R/theme.R`, and draw hidden values as hatched/grey, never as zero.
 - Commit small and often. Pull before you push. If you hit a conflict in a file that isn't yours, stop and ask.
+
+## TODO (pick one, put your name in the Who column, due Thu Dec 3)
+The app already runs. These six tasks make it match the mock design (Figure 1). Each one is mostly in one file, so we won't overwrite each other. Mark a task done by changing `[ ]` to `[x]`.
+
+| # | Task | File | Who | Done |
+|---|---|---|---|---|
+| 1 | **Board map polish.** Hatched/grey style and a "no data" legend entry for boards with no result. Tooltip with board, % meeting standard and number of schools. Show the 4 boards that have no polygon as dots only. Zoom button for the Greater Toronto Area. | `R/mod_map.R` | | [ ] |
+| 2 | **Scatter.** Add the median line and the middle-50% / middle-80% bands. Add a hatched strip below the plot for schools whose result is hidden. Add a "Clear selection" button. Keep the note that this shows association, not cause. | `R/mod_scatter.R` | | [ ] |
+| 3 | **Enrolment heatmap.** Rename the legend (it shows `pct_change_vs_2011`) and keep the purple-to-green scale centred on 0. Add an elementary / secondary divider and a tooltip with the real enrolment counts. Click a column to set the year. Label 2020-21 as a copy of 2019-20. | `R/mod_enrolment.R` | | [ ] |
+| 4 | **Student profile.** Add value labels (e.g. "+6.1 pts") and a shaded middle-50% band for other boards. Make the selected board stand out, with a short "pick a board" message when none is selected. Label the Ontario line. | `R/mod_profile.R` | | [ ] |
+| 5 | **Look and guidance.** Fix the clipped "Reset all" button. Add a "Start here" hint on first load. Make the four panel titles consistent and add an "About the data" note (hidden values, low-income change in 2022-23, repeated years). Keep all colours in `R/theme.R`. | `R/theme.R`, `app.R` | | [ ] |
+| 6 | **Check and demo.** Compare 10 cleaned numbers against the raw CSVs (`scripts/01_clean_data.R` explains the cleaning). Test every click and selector on the deployed link in a private window, on a second device. Draft the demo video script and record it. | none (testing) | | [ ] |
+
+**Everyone:** keep a short list of what you did and how many hours, for the contribution report. Pull before you push. If you hit a merge conflict in a file that isn't yours, stop and ask.
 
 ## Rebuilding the data (only if you have the raw files)
 ```r

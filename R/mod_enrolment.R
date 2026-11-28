@@ -1,10 +1,10 @@
-# mod_enrolment.R: panel 1c, enrolment over time (Q3). Owner: Baichuan.
+# mod_enrolment.R: panel 1c, enrolment over time (Q3).
 #
 # What it does
 #   - heatmap: rows = grades (JK..Gr 12), columns = school years 2011-12..2024-25
 #   - colour = % change in enrolment vs 2011-12 for state$board (all of Ontario if none)
 #
-# TODO (Baichuan): diverging scale centred on 0 with a legend, tooltip with real counts,
+# TODO: diverging scale centred on 0 with a legend, tooltip with real counts,
 # elementary / secondary divider, click a column to set state$year, board-total sparkline.
 # NOTE 2020-21 is a copy of 2019-20 for 99% of boards (column repeated_from_prev): label it.
 

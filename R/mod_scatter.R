@@ -1,4 +1,4 @@
-# mod_scatter.R: panel 1b, achievement vs low income (Q2). Owner: Juncheng.
+# mod_scatter.R: panel 1b, achievement vs low income (Q2).
 #
 # What it does
 #   - one dot per elementary school for state$year/grade/subject
@@ -7,7 +7,7 @@
 #   - drag a box -> sets state$brushed (the map highlights those schools)
 #   - schools with a hidden EQAO result are drawn in a hatched strip below, not at 0
 #
-# TODO (Juncheng): median line + quantile band (middle 50% / 80%), tooltips, jitter on
+# TODO: median line + quantile band (middle 50% / 80%), tooltips, jitter on
 # low income (most values are multiples of 5), better brush UX, clear-brush button.
 
 mod_scatter_ui <- function(id) {
