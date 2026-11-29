@@ -66,7 +66,58 @@ Join boards on **`board_number`** (e.g. `B28010`), never on name: names differ b
 - `mean_pct_meeting` (boards_summary): unweighted mean of school rates, `NA` when fewer than 3 schools have results (`low_n`). It is a mean of schools, not students (no tested counts in the data). Say so in the app.
 - `newcomer_non_eng`, `first_lang_not_eng`, `special_ed`, ...: board shares (enrolment-weighted). `ont_*` = Ontario value, `*_diff` = board minus Ontario in percentage points (Q4).
 - `pct_change_vs_2011` (enrolment_long): % change vs 2011-12 for that board and grade (Q3 heatmap colour). `board_number == "ONTARIO"` is the provincial total.
+## Working together without breaking things (Git, 7 people)
 
+**The one rule: nobody pushes straight to `main`.** `main` is the version that gets deployed and demoed, so it must always run. You work on your own branch, check that the app runs, then open a pull request (PR). Eddie merges it.
+
+### Every time you work on your task
+
+1. **Get the latest `main`.** Do this before you start, every time:
+   ```
+   git checkout main
+   git pull
+   ```
+2. **Make your own branch**, named after your task (only the first time):
+   ```
+   git checkout -b task1-map-yourname
+   ```
+   Later sessions: `git checkout task1-map-yourname`, then `git merge main` to pick up other people's finished work.
+3. **Edit only your file** (see the TODO table). Click **Run App** often. If it stops running, fix it before going on.
+4. **Commit small and often** (every time something works, not once at the end):
+   ```
+   git add R/mod_map.R
+   git commit -m "map: hatched style for boards with no data"
+   ```
+   Add your file by name. Avoid `git add .`, which also sweeps in junk like `.Rhistory`.
+5. **Push your branch** (not `main`):
+   ```
+   git push -u origin task1-map-yourname
+   ```
+   (The first push needs `-u`. After that, plain `git push` works.)
+6. **Before opening a PR, run the app one last time** from a clean start (Session > Restart R, then Run App). Click every selector and every view, not just yours. If anything errors, don't open the PR.
+7. **Open a Pull Request** on GitHub: base `main`, compare your branch. Write one line on what changed and tick your task in the TODO table. Eddie merges it once the app runs.
+8. **After your PR is merged**, go back to step 1 for the next piece of work.
+
+In RStudio you can do all of this from the **Git** tab: the branch dropdown (top right of the pane), Pull (blue arrow), Commit (tick the files, write a message), Push (green arrow).
+
+### Things that break the team (don't do these)
+
+- **Don't edit someone else's file**, or the shared ones (`app.R`, `R/state.R`, `R/data.R`, `R/theme.R`) without asking Eddie first. If you need a change there, message Eddie and say what you need.
+- **Don't commit the data files.** `data/clean/*.rds` are binary, so Git can't merge them and a conflict there is unfixable. Never re-run the cleaning scripts and commit the output.
+- **Don't force-push** (`git push --force`) or rewrite history. If Git refuses a push, `git pull` first and try again.
+- **Don't commit** `.Rhistory`, `.RData`, `.Rproj.user/` or `rsconnect/`. These should be in `.gitignore`. If one shows up in your Git tab, leave it unticked.
+- **Don't leave work uncommitted overnight**, and don't sit on a branch for days. Short branches (a few hours to a day) rarely conflict.
+
+### If something goes wrong
+
+- **Merge conflict** (Git says `CONFLICT`, or the file has `<<<<<<<` markers): if it's in your own file, keep both sides' good parts, delete the markers, run the app, then commit. **If it's in a file that isn't yours, stop and ask Eddie.** Don't guess.
+- **You broke your file and want to start over:** `git restore R/mod_map.R` throws away your uncommitted changes to that file. (This can't be undone, so be sure.)
+- **You committed on `main` by accident (not pushed yet):** don't push. Ask Eddie, or run `git branch task1-map-yourname` then `git reset --hard origin/main`. The first command saves your work on a new branch and the second resets `main`.
+- **Not sure?** Don't push. Ask in the group chat. A 2-minute question is cheaper than a broken demo.
+
+### Before the deadline
+
+Two days before the due date, **feature freeze**: only bug fixes get merged. Eddie does the final check of the deployed app, in a private window, on a second device.
 ## Things in the data to handle
 1. **2023-24 stored percentages as fractions** (0.15 = 15%). The script fixes this; do not re-read the raw file yourself.
 2. **`low_income` drops from a mean of ~19 to ~9 in 2022-23**, even for the same schools. Cause is not documented. Compare within a year (z-scores do); do not draw a trend across 2021-22 / 2022-23 without a caveat.
