@@ -42,6 +42,8 @@ server <- function(input, output, session) {
 
   # state -> board dropdown (so clicking the map updates the dropdown)
   observe(updateSelectInput(session, "board", selected = state$board))
+  # state -> year dropdown (so clicking the heatmap updates the dropdown)
+  observe(updateSelectInput(session, "year", selected = state$year))
 
   observeEvent(input$reset, {
     state$board <- ""; state$brushed <- character(0)
