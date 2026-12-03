@@ -11,7 +11,7 @@
 mod_enrolment_ui <- function(id) {
   ns <- shiny::NS(id)
   bslib::card(
-    bslib::card_header(shiny::tags$b("1c  Enrolment over time"), " Q3: change by grade"),
+    bslib::card_header(shiny::tags$b("1c  Enrolment over time")),
     plotly::plotlyOutput(ns("plot"), height = 430),
     bslib::card_footer(shiny::tags$small(
       "Rows = grades, columns = years. Colour = % change vs. 2011–12 (purple fewer, green more). ",

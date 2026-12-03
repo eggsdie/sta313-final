@@ -13,7 +13,7 @@
 mod_scatter_ui <- function(id) {
   ns <- shiny::NS(id)
   bslib::card(
-    bslib::card_header(shiny::tags$b("1b  Achievement vs. low income"), " Q2: standardized"),
+    bslib::card_header(shiny::tags$b("1b  Achievement vs. low income")),
     plotly::plotlyOutput(ns("plot"), height = 430),
     bslib::card_footer(shiny::tags$small(
       "Each dot = one school. Both axes are z-scores within the same year, grade and subject. ",
