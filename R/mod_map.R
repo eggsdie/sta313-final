@@ -11,7 +11,7 @@ SYSTEMS <- c("English public"   = "SCHOOL_BOARD_ENGLISH_PUBLIC.shp",
 mod_map_ui <- function(id) {
   ns <- shiny::NS(id)
   bslib::card(
-    bslib::card_header("Board map"),
+    bslib::card_header(shiny::tags$b("1a  Board map")),
     shiny::selectInput(ns("system"), "Board type", choices = names(SYSTEMS), width = "200px"),
     leaflet::leafletOutput(ns("map"), height = 400),
     bslib::card_footer(shiny::tags$small("Click a board to select it."))

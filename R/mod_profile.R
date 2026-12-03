@@ -51,7 +51,7 @@ profile_band_shapes <- function(bands) {
 mod_profile_ui <- function(id) {
   ns <- shiny::NS(id)
   bslib::card(
-    bslib::card_header(shiny::tags$b("1d  Student profile"), " Q4: board vs. Ontario"),
+    bslib::card_header(shiny::tags$b("1d  Student profile")),
     plotly::plotlyOutput(ns("plot"), height = 430),
     bslib::card_footer(shiny::tags$small(
       "Dot = a board's share minus the Ontario share, in percentage points. ",
