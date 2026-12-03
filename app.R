@@ -77,14 +77,46 @@ ui <- page_fillable(
   layout_columns(col_widths = c(6, 6), mod_map_ui("map"),       mod_scatter_ui("scatter")),
   layout_columns(col_widths = c(6, 6), mod_enrolment_ui("enrol"), mod_profile_ui("profile")),
 
-  tags$small(class = "text-muted",
-             "Hatched grey = hidden by Ontario for privacy (too few students). Shown as context, not as a ranking.")
+  # Show the data notes.
+  tags$details(
+    class = "text-muted flex-shrink-0",
+    
+    tags$summary(
+      tags$b(
+        "About the data"
+      )
+    ),
+    
+    tags$ul(
+      tags$li(
+        tags$b("Missing results: "),
+        "Some school results are withheld for privacy when fewer than 10 individuals are represented.",
+        "Some reported 0% and 100% values come from random rounding used to protect student privacy."
+      ),
+      
+      tags$li(
+        tags$b("Low-income data: "),
+        "Recorded low-income percentages drop sharply in 2022–23. Compare schools within the same academic year."
+      ),
+      
+      tags$li(
+        tags$b("Repeated years: "),
+        "EQAO results for 2019–20 and 2020–21 largely repeat 2018–19. ",
+        "Enrolment counts for 2020–21 repeat 2019–20 for about 99% of boards."
+      ),
+      
+      tags$li(
+        tags$b("Board averages: "),
+        "The map averages school achievement rates with equal weight for each school. ",
+        "It displays an average when at least three schools have results."
+      )
+    ),
+  )
 )
 
 server <- function(input, output, session) {
   state <- new_state()
-  
-  #New
+
   # Show the guide once per session.
   # Define the guide.
   show_guide <- function() {
