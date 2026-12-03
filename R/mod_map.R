@@ -12,7 +12,7 @@ mod_map_ui <- function(id) {
   ns <- shiny::NS(id)
   
   bslib::card(
-    bslib::card_header("1a Board map Q1: Achievement by school board"),
+    bslib::card_header(shiny::tags$b("1a  Board map")),
     leaflet::leafletOutput(ns("map"), height = 400),
     bslib::card_footer(
       shiny::div(
