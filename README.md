@@ -35,7 +35,7 @@ The app already runs. These six tasks make it match the mock design (Figure 1). 
 | 3 | **Enrolment heatmap.** Rename the legend (it shows `pct_change_vs_2011`) and keep the purple-to-green scale centred on 0. Add an elementary / secondary divider and a tooltip with the real enrolment counts. Click a column to set the year. Label 2020-21 as a copy of 2019-20. | `R/mod_enrolment.R` |baichuan she | [x] |
 | 4 | **Student profile.** Add value labels (e.g. "+6.1 pts") and a shaded middle-50% band for other boards. Make the selected board stand out, with a short "pick a board" message when none is selected. Label the Ontario line. | `R/mod_profile.R` | Ye Lu | [x] |
 | 5 | **Look and guidance.** Fix the clipped "Reset all" button. Add a "Start here" hint on first load. Make the four panel titles consistent and add an "About the data" note (hidden values, low-income change in 2022-23, repeated years). Keep all colours in `R/theme.R`. | `R/theme.R`, `app.R` |Zhiyu | [x] |
-| 6 | **Check and demo.** Compare 10 cleaned numbers against the raw CSVs (`scripts/01_clean_data.R` explains the cleaning). Test every click and selector on the deployed link in a private window, on a second device. Draft the demo video script and record it. | none (testing) | | [ ] |
+| 6 | **Check and demo.** Compare 10 cleaned numbers against the raw CSVs (`scripts/01_clean_data.R` explains the cleaning). Test every click and selector on the deployed link in a private window, on a second device. Draft the demo video script and record it. | none (testing) | Zhongyu Zhang | [ ] |
 
 **Everyone:** keep a short list of what you did and how many hours, for the contribution report. Pull before you push. If you hit a merge conflict in a file that isn't yours, stop and ask.
 
