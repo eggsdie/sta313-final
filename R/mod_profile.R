@@ -66,12 +66,34 @@ mod_profile_server <- function(id, state) {
 
     long <- shiny::reactive({
       p <- DATA$profile[DATA$profile$year == state$year, ]
+      if (!nrow(p)) return(NULL)
       profile_to_long(p)
     })
 
     output$plot <- plotly::renderPlotly({
       x <- long()
-      x <- x[!is.na(x$diff), ]
+      if (!is.null(x)) x <- x[!is.na(x$diff), ]
+      if (is.null(x) || !nrow(x)) {
+        return(
+          plotly::plot_ly(
+            x = numeric(0), y = numeric(0),
+            type = "scatter", mode = "markers", hoverinfo = "skip"
+          ) |>
+            plotly::layout(
+              xaxis = list(visible = FALSE),
+              yaxis = list(visible = FALSE),
+              annotations = list(list(
+                x = 0.5, y = 0.5, xref = "paper", yref = "paper",
+                text = "<b>No data available for this year.</b>",
+                showarrow = FALSE,
+                font = list(color = col_other, size = 16)
+              )),
+              showlegend = FALSE
+            ) |>
+            plotly::config(displaylogo = FALSE)
+        )
+      }
+
       x$sel <- nzchar(state$board) & x$board_number == state$board
       x$measure <- factor(x$measure, levels = rev(names(PROFILE_MEASURES)))
       x$measure_id <- as.numeric(x$measure)
