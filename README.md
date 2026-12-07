@@ -14,7 +14,7 @@
 | `R/data.R` | loads the clean data once into `DATA` | Eddie |
 | `R/theme.R` | colours and look. **Use these constants, don't invent colours** | |
 | `R/mod_map.R` | 1a board map (Q1). **Start here: it's the pattern to copy** | Yuwei Liu|
-| `R/mod_scatter.R` | 1b standardized scatter (Q2) | |
+| `R/mod_scatter.R` | 1b standardized scatter (Q2) |Juncheng Zhan |
 | `R/mod_enrolment.R` | 1c enrolment heatmap (Q3) | Baichuan She|
 | `R/mod_profile.R` | 1d board vs Ontario (Q4) | Ye Lu |
 | `scripts/` | cleaning + deploy scripts (not part of the app) | Eddie |
