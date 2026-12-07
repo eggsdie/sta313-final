@@ -3,10 +3,9 @@
 library(shiny)
 library(bslib)
 
-ui <- page_fillable(
+ui <- page_fluid(
   theme = app_theme,
-  title = "How Does Your School Board Compare?",
-  padding = 12, gap = 10,
+  title = "STA313",
   
   # Check the first visit.
   tags$script(
@@ -29,7 +28,7 @@ ui <- page_fillable(
     
     layout_columns(
       fill = FALSE,
-      col_widths = c(2, 2, 2, 3, 3),
+      col_widths = c(3, 2, 2, 5),
       
       selectInput(
         inputId = "year",
